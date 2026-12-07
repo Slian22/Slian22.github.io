@@ -19,6 +19,7 @@ class Page(HTMLParser):
         self.bio_links = []
         self.bio_text = []
         self.publications = []
+        self.publication_text = []
         self.in_publications = False
         self.in_article = False
         self.in_bio = False
@@ -38,6 +39,7 @@ class Page(HTMLParser):
         elif tag == "article" and self.in_publications:
             self.in_article = True
             self.publications.append([])
+            self.publication_text.append([])
         elif tag == "a":
             self.current_link = {
                 "href": attrs.get("href", ""),
@@ -68,6 +70,8 @@ class Page(HTMLParser):
 
     def handle_data(self, data):
         self.text.append(data)
+        if self.in_article:
+            self.publication_text[-1].append(data)
         if self.in_bio:
             self.bio_text.append(data)
         if self.current_link:
@@ -113,6 +117,15 @@ class HomepageTests(unittest.TestCase):
         self.assertGreaterEqual(len(papers), 2)
         self.assertIn("https://arxiv.org/abs/2611.38361", papers[0], "WorldEdge belongs first")
         self.assertIn("https://arxiv.org/abs/2612.02951", papers[-1], "v-Means belongs last")
+
+    def test_worldedge_equal_contribution(self):
+        texts = [" ".join("".join(parts).split()) for parts in Page("index.html").publication_text]
+        worldedge = next(text for text in texts if "WorldEdge:" in text)
+        v_means = next(text for text in texts if "v-Means:" in text)
+        self.assertRegex(worldedge, r"Liantian Shan\s*\*\s*,\s*Runyi Yang\s*\*")
+        self.assertRegex(worldedge, r"\*\s*Equal contribution\.")
+        self.assertNotIn("Equal contribution", v_means)
+        self.assertNotRegex(v_means, r"Liantian Shan\s*\*")
 
     def test_current_bio_and_supervisors(self):
         page = Page("index.html")
