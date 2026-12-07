@@ -7,7 +7,7 @@
   <title>Liantian Shan | University of Bristol</title>
   <link rel="canonical" href="https://slian22.github.io/">
   <link rel="icon" href="assets/infinite-world.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -17,7 +17,7 @@
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/world-diorama-still.webp">
           <source type="image/webp" srcset="assets/world-diorama.webp">
-          <img src="assets/infinite-world.svg" width="62" height="62" alt="">
+          <img src="assets/infinite-world.svg" width="35" height="35" alt="">
         </picture>
         <span>Liantian Shan</span>
       </a>
@@ -26,7 +26,7 @@
         <a href="#publications">Publications</a>
       </div>
       <a class="github" href="https://github.com/Slian22" aria-label="Liantian Shan on GitHub">
-        <img src="assets/github-mark.svg" width="27" height="27" alt="">
+        <img src="assets/github-mark.svg" width="24" height="24" alt="">
       </a>
     </nav>
   </header>
@@ -38,33 +38,38 @@
         <p>I’m a PhD student at the <a href="https://www.bristol.ac.uk/">University of Bristol</a>, supervised by <a href="https://ymy4323460.github.io/">Dr Mengyue Yang</a>.</p>
         <p>My research focuses on 3D world models, infinite virtual worlds, and multi-agent systems. I’m interested in how a shared 3D world can keep growing as agents explore it while remembering the changes they make.</p>
       </div>
-      <img class="portrait" src="assets/liantian-shan.jpg" width="1280" height="1791" alt="Portrait of Liantian Shan">
+      <figure class="portrait-block">
+        <a href="assets/liantian-shan.jpg" aria-label="View the full portrait of Liantian Shan">
+          <img class="portrait" src="assets/liantian-shan.jpg" width="1280" height="1791" alt="Portrait of Liantian Shan">
+        </a>
+        <figcaption>3D World Models</figcaption>
+      </figure>
     </section>
 
     <section id="publications" aria-labelledby="publications-title">
       <h2 id="publications-title">Selected publications</h2>
       <article>
-        <a class="figure" href="assets/v-means-pipeline.webp" aria-label="Enlarge the v-Means pipeline figure">
-          <img src="assets/v-means-pipeline.webp" width="1600" height="900" alt="Four stages of v-Means, from angular segmentation to boundary detection and recursive clustering.">
-        </a>
-        <div class="paper">
-          <p class="date"><time datetime="2026-12">December 2026</time> <span>·</span> arXiv preprint</p>
-          <h3><a href="https://arxiv.org/abs/2612.02951">v-Means: A Visible and Explainable Clustering Algorithm</a></h3>
-          <p class="authors"><strong>Liantian Shan</strong> and Robert S. Laramee</p>
-          <p>v-Means clusters points in a scatterplot without a preset number of groups and animates each split to show which points determine the boundary.</p>
-          <a class="paper-link" href="https://arxiv.org/abs/2612.02951">arXiv <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article>
         <a class="figure" href="assets/worldedge-pipeline.webp" aria-label="Enlarge the WorldEdge pipeline figure">
           <img src="assets/worldedge-pipeline.webp" width="1600" height="1223" alt="WorldEdge connects task generation, room construction and execution feedback in a persistent 3D world.">
         </a>
         <div class="paper">
-          <p class="date"><time datetime="2026-11">November 2026</time> <span>·</span> arXiv preprint</p>
           <h3><a href="https://arxiv.org/abs/2611.38361">WorldEdge: Persistent Task-Driven World Expansion</a></h3>
           <p class="authors"><strong>Liantian Shan</strong>, Runyi Yang, Yang Zhang, Chuling Li, Yuqi Lin, Jialin Yu, Zhenyu Zhang, Danda Pani Paudel, and Mengyue Yang</p>
+          <p class="date"><time datetime="2026-11">November 2026</time> <span>·</span> arXiv preprint</p>
           <p>WorldEdge expands persistent 3D worlds through task generation and scene construction, adding connected rooms and interactive objects while preserving existing geometry, object identities, and interaction states.</p>
           <a class="paper-link" href="https://arxiv.org/abs/2611.38361">arXiv <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article>
+        <a class="figure" href="assets/v-means-pipeline.webp" aria-label="Enlarge the v-Means pipeline figure">
+          <img src="assets/v-means-pipeline.webp" width="1600" height="900" alt="Four stages of v-Means, from angular segmentation to boundary detection and recursive clustering.">
+        </a>
+        <div class="paper">
+          <h3><a href="https://arxiv.org/abs/2612.02951">v-Means: A Visible and Explainable Clustering Algorithm</a></h3>
+          <p class="authors"><strong>Liantian Shan</strong> and Robert S. Laramee</p>
+          <p class="date"><time datetime="2026-12">December 2026</time> <span>·</span> arXiv preprint</p>
+          <p>v-Means clusters points in a scatterplot without a preset number of groups and animates each split to show which points determine the boundary.</p>
+          <a class="paper-link" href="https://arxiv.org/abs/2612.02951">arXiv <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </section>

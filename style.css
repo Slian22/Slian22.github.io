@@ -13,48 +13,54 @@
 
 :root {
   color-scheme: light;
-  --ink: #24292f;
-  --muted: #54606c;
-  --blue: #155ab5;
-  --rule: #dce2e8;
+  --ink: #212529;
+  --blue: #0d6efd;
+  --rule: #e7e9eb;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font: 17px/1.6 Lato, system-ui, sans-serif;
+  font: 14px/1.5 Lato, Verdana, Helvetica, sans-serif;
 }
-.page { width: min(calc(100% - 64px), 990px); margin-inline: auto; }
-a { color: var(--blue); text-underline-offset: .15em; text-decoration-thickness: 1px; }
-a:hover { color: #093e87; text-decoration-thickness: 2px; }
+.page { width: min(100%, 800px); margin-inline: auto; }
+a { color: var(--blue); }
+a:hover { color: #0a58ca; }
 a:focus-visible { outline: 2px solid #2487dd; outline-offset: 3px; }
 .skip { position: absolute; left: 1rem; top: -10rem; padding: .45em .8em; background: white; }
 .skip:focus { top: .5rem; z-index: 1; }
 
 header { background: #212529; color: #fff; }
-nav { display: flex; align-items: center; min-height: 74px; padding-inline: clamp(12px, 1.8vw, 30px); gap: clamp(18px, 2.6vw, 44px); }
-nav a { display: inline-flex; align-items: center; min-height: 44px; color: #c6cbd0; text-decoration: none; }
+nav { display: flex; align-items: center; min-height: 61px; padding: 8px 12px; }
+nav a { color: rgba(255, 255, 255, .6); text-decoration: none; }
 nav a:hover, nav a:focus-visible { color: #fff; }
-.brand { flex-shrink: 0; gap: 8px; color: #fff; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
-.brand img, .github img, .brand picture { display: block; }
-.nav-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); font-size: 17px; }
+.brand {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-right: 16px;
+  padding-block: 5px;
+  font-size: 20px;
+  line-height: 30px;
+  white-space: nowrap;
+  color: #fff;
+}
+.brand img, .brand picture, .github img { display: block; }
+.nav-links { display: flex; align-items: center; }
+.nav-links a { padding: 8px; }
 .home { color: #fff; }
-.github { justify-content: center; min-width: 44px; margin-left: auto; }
-.github img { filter: invert(1); opacity: .78; }
+.github { display: grid; place-items: center; margin-left: auto; width: 40px; min-height: 44px; }
+.github img { filter: invert(1); opacity: .55; }
 .github:hover img, .github:focus-visible img { opacity: 1; }
 
-.profile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(190px, 25%);
-  align-items: center;
-  gap: clamp(36px, 6.5vw, 86px);
-  padding-block: clamp(46px, 5.4vw, 78px);
-}
-h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: pretty; }
-h1 { margin-bottom: 20px; font-size: clamp(34px, 3.3vw, 46px); font-weight: 400; letter-spacing: -.025em; }
-.intro p { margin: 0; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.55; }
-.intro p + p { margin-top: 14px; }
+.profile { display: grid; grid-template-columns: 63% 37%; align-items: center; }
+.intro { padding: 20px; }
+h1 { margin: 0 0 16px; text-align: center; font-size: 32px; line-height: 48px; font-weight: 400; }
+.intro p { margin: 0 0 16px; }
+.intro a { white-space: nowrap; }
+.portrait-block { width: 80%; margin: 20px 0; text-align: center; }
+.portrait-block a { display: block; border-radius: 50%; }
 .portrait {
   display: block;
   width: 100%;
@@ -64,53 +70,41 @@ h1 { margin-bottom: 20px; font-size: clamp(34px, 3.3vw, 46px); font-weight: 400;
   object-position: 50% 16%;
   border-radius: 50%;
 }
+.portrait-block figcaption { margin: 12px 0 0; font-weight: 700; }
 
-#publications { border-top: 1px solid var(--rule); padding: 33px 0 62px; }
-h2 { font-size: clamp(26px, 2.6vw, 33px); font-weight: 700; letter-spacing: -.024em; }
+#publications { margin: 8px 20px 40px; padding-top: 16px; border-top: 1px solid var(--rule); }
+h2 { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 400; }
 article {
   display: grid;
-  grid-template-columns: minmax(200px, 31%) minmax(0, 1fr);
-  gap: clamp(26px, 3.5vw, 46px);
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
   align-items: center;
-  padding-block: 29px;
+  padding-block: 20px;
 }
-article + article { border-top: 1px solid var(--rule); }
-.figure { display: block; padding: 6px; border: 1px solid var(--rule); border-radius: 4px; background: white; cursor: zoom-in; }
-.figure:hover { border-color: var(--blue); }
+.figure { display: block; cursor: zoom-in; }
 .figure img { display: block; width: 100%; height: auto; }
-.paper p { margin: 8px 0 0; }
-.paper .date { margin: 0 0 6px; font-size: .82em; color: var(--muted); }
-.date span { margin-inline: .2em; }
-h3 { font-size: clamp(20px, 1.9vw, 24px); letter-spacing: -.012em; }
-h3 a { color: var(--ink); text-decoration: none; }
-h3 a:hover, h3 a:focus-visible { color: var(--blue); text-decoration: underline; }
-.authors { font-size: .90em; line-height: 1.45; color: var(--muted); }
-.authors strong { color: var(--ink); }
-.paper-link { display: inline-block; margin-top: 8px; padding-block: 2px; font-size: .92em; }
-.paper-link span { display: inline-block; margin-left: .1em; }
+h3 { margin: 0; font-size: 14px; line-height: 21px; }
+.paper p { margin: 0; }
+.paper .date { color: #515b65; }
+.date span { margin-inline: .15em; }
+.paper .date + p { margin-top: 8px; }
+.paper-link { display: inline-block; margin-top: 4px; }
 
 @media (max-width: 650px) {
-  .page { width: calc(100% - 36px); }
-  nav { min-height: 60px; padding-inline: 8px; gap: 14px; }
-  .brand { gap: 3px; font-size: 18px; }
-  .brand img { width: 46px; height: 46px; }
-  .nav-links { gap: 12px; font-size: 15px; }
-  .github { min-width: 36px; }
-  .github img { width: 22px; height: 22px; }
-  .profile { grid-template-columns: minmax(0, 1fr) 100px; gap: 16px; padding-block: 32px; }
+  nav { padding-inline: 10px; }
+  .brand { margin-right: 8px; }
+  .profile { display: flex; flex-direction: column; padding: 25px 20px 20px; gap: 16px; }
   .intro { display: contents; }
-  h1 { margin-bottom: 0; align-self: center; }
-  .portrait { grid-column: 2; grid-row: 1; }
-  .intro p { grid-column: 1 / -1; font-size: 17px; }
-  .intro p + p { margin: 0; }
-  #publications { padding-block: 24px; }
-  article { grid-template-columns: 1fr; gap: 18px; padding-block: 22px; }
-  .figure { max-width: 420px; }
+  h1 { order: 0; margin: 0; }
+  .portrait-block { order: 1; width: clamp(150px, 42vw, 190px); margin: 0; }
+  .portrait-block figcaption { margin-top: 6px; }
+  .intro p { order: 2; margin: 0; align-self: stretch; font-size: 16px; }
+  article { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .figure { width: min(100%, 320px); }
 }
 @media (max-width: 370px) {
-  nav { gap: 7px; }
-  .brand { font-size: 16px; }
-  .brand img { width: 39px; height: 39px; }
-  .nav-links { gap: 8px; }
-  .github { min-width: 29px; }
+  nav { padding-inline: 6px; }
+  .brand { margin-right: 2px; font-size: 18px; }
+  .nav-links a { padding-inline: 5px; }
+  .github { width: 32px; }
 }

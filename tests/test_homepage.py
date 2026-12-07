@@ -18,6 +18,9 @@ class Page(HTMLParser):
         self.nav_links = []
         self.bio_links = []
         self.bio_text = []
+        self.publications = []
+        self.in_publications = False
+        self.in_article = False
         self.in_bio = False
         self.in_nav = False
         self.current_link = None
@@ -31,6 +34,10 @@ class Page(HTMLParser):
             self.in_nav = True
         elif tag == "section":
             self.in_bio = attrs.get("id") == "about"
+            self.in_publications = attrs.get("id") == "publications"
+        elif tag == "article" and self.in_publications:
+            self.in_article = True
+            self.publications.append([])
         elif tag == "a":
             self.current_link = {
                 "href": attrs.get("href", ""),
@@ -41,6 +48,8 @@ class Page(HTMLParser):
                 self.nav_links.append(self.current_link)
             if self.in_bio:
                 self.bio_links.append(self.current_link)
+            if self.in_article:
+                self.publications[-1].append(self.current_link["href"])
         elif tag in {"img", "svg"} and self.current_link:
             self.illustrated_links.add(self.current_link["href"])
             self.current_link["images"].append(attrs.get("src", ""))
@@ -53,6 +62,9 @@ class Page(HTMLParser):
             self.in_nav = False
         elif tag == "section":
             self.in_bio = False
+            self.in_publications = False
+        elif tag == "article":
+            self.in_article = False
 
     def handle_data(self, data):
         self.text.append(data)
@@ -75,6 +87,12 @@ def local_file(link, page="/"):
 
 
 class HomepageTests(unittest.TestCase):
+    def test_publication_order(self):
+        papers = Page("index.html").publications
+        self.assertGreaterEqual(len(papers), 2)
+        self.assertIn("https://arxiv.org/abs/2611.38361", papers[0], "WorldEdge belongs first")
+        self.assertIn("https://arxiv.org/abs/2612.02951", papers[-1], "v-Means belongs last")
+
     def test_current_bio_and_supervisor(self):
         page = Page("index.html")
         supervisor = "https://ymy4323460.github.io/"
