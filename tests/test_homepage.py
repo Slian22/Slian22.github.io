@@ -136,6 +136,11 @@ class HomepageTests(unittest.TestCase):
         self.assertIn("https://arxiv.org/abs/2611.38361", papers[0], "WorldEdge belongs first")
         self.assertIn("https://arxiv.org/abs/2612.02951", papers[-1], "v-Means belongs last")
 
+    def test_v_means_code_link(self):
+        papers = Page("index.html").publications
+        code = "https://github.com/thevisgroup/v-Means"
+        self.assertEqual([links for links in papers if code in links], [papers[-1]])
+
     def test_worldedge_equal_contribution(self):
         texts = [" ".join("".join(parts).split()) for parts in Page("index.html").publication_text]
         worldedge = next(text for text in texts if "WorldEdge:" in text)
