@@ -93,11 +93,16 @@ class HomepageTests(unittest.TestCase):
         self.assertIn("https://arxiv.org/abs/2611.38361", papers[0], "WorldEdge belongs first")
         self.assertIn("https://arxiv.org/abs/2612.02951", papers[-1], "v-Means belongs last")
 
-    def test_current_bio_and_supervisor(self):
+    def test_current_bio_and_supervisors(self):
         page = Page("index.html")
-        supervisor = "https://ymy4323460.github.io/"
-        self.assertTrue(any(link["href"] == supervisor and "Mengyue Yang" in "".join(link["name"])
-                            for link in page.bio_links))
+        links = {link["href"]: "".join(link["name"]) for link in page.bio_links}
+        self.assertIn("Mengyue Yang", links.get("https://ymy4323460.github.io/", ""))
+        self.assertIn("Professor Dima Damen", links.get("https://dimadamen.github.io/", ""))
+        bio = " ".join(" ".join(page.bio_text).lower().split())
+        self.assertRegex(bio, r"first[- ]year")
+        for term in ("phd", "jd", "intern", "programming", "medal"):
+            self.assertIn(term, bio)
+        self.assertIn("liantian shan", bio)
         description = [attrs["content"] for tag, attrs in page.elements
                        if tag == "meta" and attrs.get("name") == "description"]
         self.assertNotRegex(" ".join(page.bio_text + description).lower(), r"nottingham|clustering")
