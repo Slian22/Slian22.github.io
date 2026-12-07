@@ -91,6 +91,24 @@ def local_file(link, page="/"):
 
 
 class HomepageTests(unittest.TestCase):
+    def test_footer_map_and_contact_icons(self):
+        page = Page("index.html")
+        tags = [tag for tag, _ in page.elements]
+        self.assertIn("footer", tags)
+        footer_index = tags.index("footer")
+        self.assertGreater(footer_index, max(i for i, tag in enumerate(tags) if tag == "article"))
+        footer = page.elements[footer_index:]
+        widget = [attrs.get("src") for tag, attrs in footer
+                  if tag == "script" and attrs.get("id") == "mmvst_globe"]
+        self.assertEqual(widget, ["https://mapmyvisitors.com/globe.js?d=zPcOSvZN-XP6KmAdpp5RfBqS2rrIULJnbqLile06Has"])
+        links = {attrs.get("href", "").lower().rstrip("/"): attrs for tag, attrs in footer if tag == "a"}
+        for href in ("mailto:liantian.shan@bristol.ac.uk", "https://github.com/slian22"):
+            with self.subTest(href=href):
+                self.assertIn(href, links)
+                self.assertTrue(links[href].get("aria-label", "").strip(), "Icon link needs a name")
+        self.assertFalse({"scholar.google.com", "x.com", "twitter.com"} &
+                         {urlsplit(href).hostname for href in links})
+
     def test_news_preprints(self):
         page = Page("index.html")
         sections = page.values("section", "id")
