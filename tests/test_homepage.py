@@ -15,6 +15,11 @@ class Page(HTMLParser):
         self.elements = []
         self.text = []
         self.illustrated_links = set()
+        self.nav_links = []
+        self.bio_links = []
+        self.bio_text = []
+        self.in_bio = False
+        self.in_nav = False
         self.current_link = None
         self.feed((ROOT / filename).read_text(encoding="utf-8"))
         self.close()
@@ -22,17 +27,39 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.elements.append((tag, attrs))
-        if tag == "a":
-            self.current_link = attrs.get("href")
+        if tag == "nav":
+            self.in_nav = True
+        elif tag == "section":
+            self.in_bio = attrs.get("id") == "about"
+        elif tag == "a":
+            self.current_link = {
+                "href": attrs.get("href", ""),
+                "name": [attrs.get("aria-label", "")],
+                "images": [],
+            }
+            if self.in_nav:
+                self.nav_links.append(self.current_link)
+            if self.in_bio:
+                self.bio_links.append(self.current_link)
         elif tag in {"img", "svg"} and self.current_link:
-            self.illustrated_links.add(self.current_link)
+            self.illustrated_links.add(self.current_link["href"])
+            self.current_link["images"].append(attrs.get("src", ""))
+            self.current_link["name"].append(attrs.get("alt", ""))
 
     def handle_endtag(self, tag):
         if tag == "a":
             self.current_link = None
+        elif tag == "nav":
+            self.in_nav = False
+        elif tag == "section":
+            self.in_bio = False
 
     def handle_data(self, data):
         self.text.append(data)
+        if self.in_bio:
+            self.bio_text.append(data)
+        if self.current_link:
+            self.current_link["name"].append(data)
 
     def values(self, tag, attribute):
         return [attrs[attribute] for name, attrs in self.elements
@@ -48,6 +75,23 @@ def local_file(link, page="/"):
 
 
 class HomepageTests(unittest.TestCase):
+    def test_current_bio_and_supervisor(self):
+        page = Page("index.html")
+        supervisor = "https://ymy4323460.github.io/"
+        self.assertTrue(any(link["href"] == supervisor and "Mengyue Yang" in "".join(link["name"])
+                            for link in page.bio_links))
+        description = [attrs["content"] for tag, attrs in page.elements
+                       if tag == "meta" and attrs.get("name") == "description"]
+        self.assertNotRegex(" ".join(page.bio_text + description).lower(), r"nottingham|clustering")
+
+    def test_named_home_link_contains_world_mark(self):
+        page = Page("index.html")
+        home_images = {local_file(src) for link in page.nav_links
+                       if link["href"] in {"/", "#about", "#top"} and "".join(link["name"]).strip()
+                       for src in link["images"]}
+        self.assertIn(ROOT / "assets/infinite-world.svg", home_images,
+                      "Expected the world mark inside an accessible home link in the navigation")
+
     def test_github_icon_links_to_profile(self):
         page = Page("index.html")
         self.assertIn("https://github.com/slian22",
@@ -73,7 +117,8 @@ class HomepageTests(unittest.TestCase):
                   and local_file(attrs["src"]) is not None}
         self.assertGreaterEqual(len(images), 3, "Expected a portrait and two pipeline figures")
         self.assertFalse(any("00717e4da35ee8cc9a5296d5da80b3e" in src for src in images))
-        for tag, attribute in (("a", "href"), ("img", "src"), ("link", "href"), ("script", "src")):
+        for tag, attribute in (("a", "href"), ("img", "src"), ("source", "srcset"),
+                               ("link", "href"), ("script", "src")):
             for link in page.values(tag, attribute):
                 path = local_file(link)
                 if path is not None:

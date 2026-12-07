@@ -3,23 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Liantian Shan is a PhD student at the University of Bristol working on explainable clustering and persistent, interactive 3D worlds.">
+  <meta name="description" content="Liantian Shan is a PhD student at the University of Bristol studying 3D world models, infinite virtual worlds, and multi-agent systems.">
   <title>Liantian Shan | University of Bristol</title>
   <link rel="canonical" href="https://slian22.github.io/">
+  <link rel="icon" href="assets/infinite-world.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
   <header>
-    <nav class="page" aria-label="Main navigation">
-      <a class="monogram" href="#about" aria-label="Liantian Shan, home">LS</a>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#about" aria-label="Liantian Shan, home">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/world-diorama-still.webp">
+          <source type="image/webp" srcset="assets/world-diorama.webp">
+          <img src="assets/infinite-world.svg" width="62" height="62" alt="">
+        </picture>
+        <span>Liantian Shan</span>
+      </a>
       <div class="nav-links">
-        <a href="#about">About</a>
+        <a class="home" href="#about">Home</a>
         <a href="#publications">Publications</a>
-        <a class="github" href="https://github.com/Slian22" aria-label="Liantian Shan on GitHub">
-          <img src="assets/github-mark.svg" width="22" height="22" alt="">
-        </a>
       </div>
+      <a class="github" href="https://github.com/Slian22" aria-label="Liantian Shan on GitHub">
+        <img src="assets/github-mark.svg" width="27" height="27" alt="">
+      </a>
     </nav>
   </header>
 
@@ -27,9 +35,8 @@
     <section class="profile" id="about" aria-labelledby="name">
       <div class="intro">
         <h1 id="name">Liantian Shan</h1>
-        <p class="affiliation">PhD student <span aria-hidden="true">·</span> <a href="https://www.bristol.ac.uk/">University of Bristol</a></p>
-        <p>I work on explainable clustering and on interactive 3D worlds that grow as new tasks arise.</p>
-        <p>Before joining Bristol’s Faculty of Science and Engineering, I earned an MSc in Computer Science (Artificial Intelligence) with Distinction from the University of Nottingham.</p>
+        <p>I’m a PhD student at the <a href="https://www.bristol.ac.uk/">University of Bristol</a>, supervised by <a href="https://ymy4323460.github.io/">Dr Mengyue Yang</a>.</p>
+        <p>My research focuses on 3D world models, infinite virtual worlds, and multi-agent systems. I’m interested in how a shared 3D world can keep growing as agents explore it while remembering the changes they make.</p>
       </div>
       <img class="portrait" src="assets/liantian-shan.jpg" width="1280" height="1791" alt="Portrait of Liantian Shan">
     </section>
