@@ -87,6 +87,27 @@ def local_file(link, page="/"):
 
 
 class HomepageTests(unittest.TestCase):
+    def test_news_preprints(self):
+        page = Page("index.html")
+        sections = page.values("section", "id")
+        self.assertEqual([s for s in sections if s in {"about", "news", "publications"}],
+                         ["about", "news", "publications"])
+        entries = []
+        in_news = False
+        date = None
+        for tag, attrs in page.elements:
+            if tag == "section":
+                in_news = attrs.get("id") == "news"
+            elif in_news and tag == "time":
+                date = attrs.get("datetime")
+            elif in_news and tag == "a" and attrs.get("href") in PAPERS:
+                entries.append((date, attrs["href"]))
+        december = ("2026-12-02", "https://arxiv.org/abs/2612.02951")
+        november = ("2026-11-27", "https://arxiv.org/abs/2611.38361")
+        self.assertIn(december, entries)
+        self.assertIn(november, entries)
+        self.assertLess(entries.index(december), entries.index(november))
+
     def test_publication_order(self):
         papers = Page("index.html").publications
         self.assertGreaterEqual(len(papers), 2)
