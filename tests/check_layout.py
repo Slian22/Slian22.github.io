@@ -29,6 +29,9 @@ def check_viewport(page, width):
     box = portrait.bounding_box()
     assert box and abs(box["width"] - box["height"]) < 1, f"{width}px: portrait dimensions {box}"
     assert portrait.evaluate("e => getComputedStyle(e).borderRadius") == "50%", f"{width}px: portrait crop"
+    backdrop = page.locator(".portrait-block").evaluate("e => getComputedStyle(e).backgroundImage")
+    assert backdrop == "none", f"{width}px: unexpected image behind portrait: {backdrop}"
+    assert portrait.evaluate("e => e.closest('a')?.href === e.currentSrc"), "Portrait must link to its original"
     titles = page.locator("article h3").all_inner_texts()
     assert titles[0].startswith("WorldEdge") and titles[-1].startswith("v-Means"), titles
 

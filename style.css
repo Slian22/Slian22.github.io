@@ -68,18 +68,12 @@ h1 {
 .intro a { font-weight: 530; white-space: nowrap; }
 
 .portrait-block {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 600 / 430;
-  background: url("assets/world-study.webp") center / contain no-repeat;
-}
-.portrait-block a {
-  position: absolute;
-  left: 52%;
-  top: 45%;
-  width: 56%;
-  transform: translate(-50%, -50%);
+  display: block;
+  justify-self: center;
+  width: clamp(160px, 19vw, 244px);
+  border: 4px solid white;
   border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--rule);
 }
 .portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 16%; border-radius: 50%; }
 
@@ -118,11 +112,10 @@ h3 a:hover, h3 a:focus-visible { color: var(--link); text-decoration: underline;
   .nav-links { gap: 12px; font-size: 16px; }
   .github { width: 30px; }
   .github img { width: 21px; height: 21px; }
-  .profile { grid-template-columns: minmax(0, 1fr) minmax(132px, 48%); gap: 16px 0; padding-block: 24px 34px; }
+  .profile { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 16px; padding-block: 28px 34px; }
   .intro { display: contents; }
   h1 { grid-row: 1; grid-column: 1; margin: 0; font-size: clamp(42px, 9vw, 55px); }
-  .portrait-block { grid-row: 1; grid-column: 2; }
-  .portrait-block a { width: 66%; min-width: 96px; }
+  .portrait-block { grid-row: 1; grid-column: 2; width: clamp(98px, 29vw, 144px); border-width: 3px; }
   .intro p { grid-column: 1 / -1; font-size: 18px; }
   .intro p + p { margin-top: 0; }
   #publications { padding-block: 30px; }
