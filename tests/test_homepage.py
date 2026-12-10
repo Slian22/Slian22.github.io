@@ -91,6 +91,10 @@ def local_file(link, page="/"):
 
 
 class HomepageTests(unittest.TestCase):
+    def test_homepage_ends_with_motto(self):
+        text = "".join(Page("index.html").text).rstrip()
+        self.assertTrue(text.endswith("Tech geeks will save the world."))
+
     def test_footer_map_and_contact_icons(self):
         page = Page("index.html")
         tags = [tag for tag, _ in page.elements]
